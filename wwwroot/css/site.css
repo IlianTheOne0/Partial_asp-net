@@ -1,22 +1,58 @@
-html {
-  font-size: 14px;
+html, body
+{
+    min-height: 100%;
+
+    margin: 0;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+html
+{
+    position: relative;    
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+body
+{
+    min-height: 100vh;
+    
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 0;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+main
+{
+    flex: 1;
 }
 
-body {
-  margin-bottom: 60px;
+.footer
+{
+    width: 100%;
+
+    position: relative;
+    
+    line-height: 60px;
+    white-space: nowrap;
+    
+    background-color: #f8f9fa;
+
+    flex-shrink: 0;
+}
+
+body > .container
+{
+    flex: 1 0 auto;
+}
+
+@media (min-width: 768px)
+{
+    html
+    {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus
+{
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }

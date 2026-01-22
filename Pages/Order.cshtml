@@ -1,0 +1,57 @@
+﻿@page
+@model OrderModel
+@{
+    ViewData["Title"] = "Order Form";
+}
+
+<div class="container mt-4 d-flex justify-content-center">
+    <div class="col-md-7">
+        <h2 class="text-center mb-4">Place Your Order</h2>
+
+        @if (Model.IsProcessed)
+        {
+            <div class="alert alert-success shadow">
+                <h4 class="alert-heading">Order Confirmed!</h4>
+                <p>Thank you, <strong>@Model.CustomerName</strong>. We are preparing your <strong>@Model.SelectedDrink</strong>.</p>
+                
+                @if (!string.IsNullOrEmpty(Model.Comments))
+                {
+                    <hr>
+                    <p class="mb-0"><small>Note: @Model.Comments</small></p>
+                }
+
+                <div class="mt-3">
+                    <a asp-page="/Order" class="btn btn-outline-success">Place Another Order</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <form method="post" class="card p-4 shadow-sm">
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Your Name</label>
+                    <input asp-for="CustomerName" class="form-control" placeholder="Enter your name" required />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SelectedDrink" class="form-label font-weight-bold">Choose a Drink</label>
+
+                    <select asp-for="SelectedDrink" asp-items="Model.CoffeeOptions" class="form-select" required>
+                        <option value="">-- Select Coffee --</option>
+                    </select>
+
+                    <span asp-validation-for="SelectedDrink" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label font-weight-bold">Special Instructions</label>
+                    <textarea asp-for="Comments" class="form-control" rows="3" placeholder="Extra sugar, oat milk, etc."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Submit Order</button>
+            </form>
+        }
+    </div>
+</div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial"/> }

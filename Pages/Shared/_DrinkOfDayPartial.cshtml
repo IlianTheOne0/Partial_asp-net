@@ -1,0 +1,11 @@
+﻿@model Partial_asp_net.Models.Drink
+
+<div class="card border-primary mb-3 shadow-sm">
+    <div class="card-header bg-primary text-white fw-bold">Today's Special</div>
+
+    <div class="card-body">
+        <h4 class="card-title text-primary">@Model.Name</h4>
+        <p class="card-text text-muted">@Model.Description</p>
+        <h5 class="text-success fw-bold">@Model.Price.ToString("C")</h5>
+    </div>
+</div>
